@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'board')}">
+<head><title th:text="#{nav.board} + ' | Connect'">Board</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div><h1 th:text="#{board.title}"></h1><p th:text="#{board.desc}"></p></div>
+    <div class="actions">
+      <form method="get" th:action="@{/board}" style="display:flex;gap:6px">
+        <input type="hidden" name="cat" th:value="${cat}">
+        <input class="input" name="q" th:value="${q}" th:placeholder="#{board.search}" style="width:220px">
+        <button class="btn" type="submit"><svg th:replace="~{fragments/icons :: search}"></svg></button>
+      </form>
+      <a class="btn primary" th:href="@{/board/new}"><svg th:replace="~{fragments/icons :: plus}"></svg><span th:text="#{board.new}"></span></a>
+    </div>
+  </div>
+  <div class="tabs">
+    <a th:href="@{/board}" th:classappend="${cat == null or cat == ''} ? 'on'" th:text="#{common.all}"></a>
+    <a th:each="c : ${categories}" th:href="@{/board(cat=${c})}" th:classappend="${cat == c} ? 'on'" th:text="#{post.cat.__${c}__}"></a>
+  </div>
+  <div class="card">
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr><th style="width:90px" th:text="#{board.f.category}"></th><th th:text="#{board.f.title}"></th><th th:text="#{board.f.author}"></th>
+          <th th:text="#{board.f.date}"></th><th class="r" th:text="#{board.f.views}"></th></tr></thead>
+        <tbody>
+          <tr th:each="p : ${posts}" th:style="${p.category == 'NOTICE'} ? 'background:#fffafa'">
+            <td><span class="chip" th:classappend="${p.category}" th:text="#{post.cat.__${p.category}__}"></span></td>
+            <td><a class="row-link" th:href="@{/board/{id}(id=${p.id})}" th:text="${p.title}"></a>
+              <span class="muted" style="font-size:12px" th:if="${p.commentCount > 0}" th:text="' [' + ${p.commentCount} + ']'"></span>
+              <span class="chip new" th:if="${p.new}">NEW</span></td>
+            <td><div class="person"><span class="avatar sm" th:classappend="${p.dept}" th:text="${#strings.substring(p.memberName,0,1)}"></span><span th:text="${p.memberName}"></span></div></td>
+            <td class="num sub" style="white-space:nowrap" th:text="${#temporals.format(p.createdAt, 'yyyy/MM/dd')}"></td>
+            <td class="num r sub" th:text="${p.views}"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(posts)}"><td colspan="5"><div class="empty" th:text="#{board.empty}"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

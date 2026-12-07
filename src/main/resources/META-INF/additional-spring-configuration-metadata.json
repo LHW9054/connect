@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "connect.admin.login-id",
+      "type": "java.lang.String",
+      "description": "初期管理者のログインID（初回起動時に作成）。"
+    },
+    {
+      "name": "connect.admin.password",
+      "type": "java.lang.String",
+      "description": "初期管理者のパスワード（8文字以上）。"
+    }
+  ]
+}

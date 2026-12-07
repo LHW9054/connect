@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head><meta charset="UTF-8"><title>Error | Connect</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body style="display:grid;place-items:center;min-height:100vh">
+  <div class="card" style="padding:40px 48px;text-align:center;max-width:440px">
+    <div class="brand-mark" style="margin:0 auto 16px">C</div>
+    <h1 style="font-size:40px" th:text="${status}">404</h1>
+    <p class="sub" th:text="${status == 404} ? 'ページが見つかりません' : (${status == 403} ? '権限がありません' : 'エラーが発生しました')"></p>
+    <a class="btn primary" th:href="@{/}" style="margin-top:12px">TOP</a>
+  </div>
+</body>
+</html>

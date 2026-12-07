@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'study')}">
+<head><title th:text="#{nav.study} + ' | Connect'">Study</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <div style="margin-bottom:6px"><span class="chip" th:text="#{study.cat.__${s.category}__}"></span></div>
+      <h1 th:text="${s.title}"></h1>
+    </div>
+    <div class="actions">
+      <a class="btn" th:href="@{/study}" th:text="#{common.backToList}"></a>
+      <form th:if="${me.admin or me.id == s.memberId}" th:action="@{/study/{id}/delete(id=${s.id})}" method="post" class="inline" th:attr="data-confirm=#{common.confirmDelete}">
+        <button class="btn danger" type="submit" th:text="#{common.delete}"></button>
+      </form>
+    </div>
+  </div>
+  <div class="card" style="max-width:900px">
+    <div class="card-head">
+      <div class="person"><span class="avatar" th:classappend="${s.dept}" th:text="${#strings.substring(s.memberName,0,1)}"></span>
+        <div><b th:text="${s.memberName}"></b><small th:text="#{dept.__${s.dept}__}"></small></div></div>
+      <div class="more sub num" th:text="${#temporals.format(s.studyDate, #messages.msg('fmt.dateLong'))} + ' · ' + ${s.minutes} + #{unit.min}"></div>
+    </div>
+    <div class="card-body"><div class="prose" th:text="${s.content ?: '-'}"></div></div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'schedule')}">
+<head><title th:text="#{nav.schedule} + ' | Connect'">Schedule</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <h1 th:text="#{schedule.title}">訪問スケジュール</h1>
+      <p th:text="#{schedule.desc}"></p>
+    </div>
+    <div class="actions">
+      <div class="month-nav">
+        <a class="btn sm" th:href="@{/schedule(ym=${prev})}"><svg th:replace="~{fragments/icons :: left}"></svg></a>
+        <span class="cur" th:text="${#temporals.format(month.atDay(1), #messages.msg('fmt.month'))}">2026年12月</span>
+        <a class="btn sm" th:href="@{/schedule(ym=${next})}"><svg th:replace="~{fragments/icons :: right}"></svg></a>
+        <a class="btn sm" th:href="@{/schedule}" th:text="#{common.thisMonth}"></a>
+      </div>
+      <a class="btn primary" th:href="@{/schedule/new}"><svg th:replace="~{fragments/icons :: plus}"></svg><span th:text="#{schedule.new}"></span></a>
+    </div>
+  </div>
+
+  <div class="card" style="overflow:hidden">
+    <div class="card-head">
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i><span th:text="#{schedule.legend.sales}"></span></span>
+        <span><i style="background:var(--ge)"></i><span th:text="#{schedule.legend.ge}"></span></span>
+        <span><i style="background:var(--ok)"></i><span th:text="#{visit.status.DONE}"></span></span>
+      </div>
+      <span class="more muted" th:text="#{schedule.hint}"></span>
+    </div>
+    <table class="calendar">
+      <thead><tr><th th:each="w : ${#strings.arraySplit(#messages.msg('fmt.weekdays'), ',')}" th:text="${w}"></th></tr></thead>
+      <tbody>
+        <tr th:each="week : ${weeks}">
+          <td th:each="day : ${week}" th:classappend="${!day.inMonth} ? 'out' : (${day.today} ? 'today')">
+            <div class="d">
+              <span th:text="${day.date.dayOfMonth}">1</span>
+              <a class="add" th:href="@{/schedule/new(date=${day.date})}" title="+">+</a>
+            </div>
+            <a class="ev" th:each="v, st : ${day.visits}" th:if="${st.index < 3}"
+               th:classappend="${v.status == 'PLANNED' and v.geId != null} ? 'ge' : ${v.status}"
+               th:href="@{/schedule/{id}(id=${v.id})}" th:title="${v.client} + ' / ' + ${v.title}">
+              <b th:text="${#temporals.format(v.startAt, 'HH:mm')}"></b><span th:text="${v.client}"></span>
+            </a>
+            <div class="muted" style="font-size:11px;margin-top:3px" th:if="${#lists.size(day.visits) > 3}"
+                 th:text="'+' + ${#lists.size(day.visits) - 3}"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-head"><h2 th:text="#{schedule.monthList}"></h2><span class="more muted" th:text="${#lists.size(monthVisits)} + #{unit.count}"></span></div>
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr>
+          <th th:text="#{schedule.f.date}"></th><th th:text="#{schedule.f.client}"></th><th th:text="#{schedule.f.title}"></th>
+          <th th:text="#{dept.SALES}"></th><th>GE</th><th th:text="#{schedule.f.purpose}"></th><th th:text="#{schedule.f.status}"></th>
+        </tr></thead>
+        <tbody>
+          <tr th:each="v : ${monthVisits}">
+            <td class="num" style="white-space:nowrap" th:text="${#temporals.format(v.startAt, 'MM/dd (E) HH:mm')}"></td>
+            <td><a class="row-link" th:href="@{/schedule/{id}(id=${v.id})}" th:text="${v.client}"></a></td>
+            <td th:text="${v.title}"></td>
+            <td th:text="${v.salesName}"></td>
+            <td th:text="${v.geName ?: '-'}"></td>
+            <td><span class="chip" th:text="#{visit.purpose.__${v.purpose}__}"></span></td>
+            <td><span class="chip" th:classappend="${v.status}" th:text="#{visit.status.__${v.status}__}"></span></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(monthVisits)}"><td colspan="7"><div class="empty" th:text="#{schedule.empty}"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

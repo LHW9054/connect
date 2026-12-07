@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/auth :: auth(~{::title}, ~{::#box})}">
+<head><title th:text="#{login.title} + ' | Connect'">Login</title></head>
+<body>
+<div class="auth-box" id="box">
+  <h2 th:text="#{login.title}">ログイン</h2>
+  <p class="lead" th:text="#{login.lead}"></p>
+  <div class="alert err" th:if="${param.error}" th:text="#{login.err.bad}"></div>
+  <div class="alert warn" th:if="${param.pending}" th:text="#{login.err.pending}"></div>
+  <div class="alert err" th:if="${param.rejected}" th:text="#{login.err.rejected}"></div>
+  <div class="alert ok" th:if="${param.signed}" th:text="#{login.signed}"></div>
+  <div class="alert ok" th:if="${param.logout}" th:text="#{login.logout}"></div>
+  <form class="form" method="post" th:action="@{/login}">
+    <div class="field"><label th:text="#{signup.loginId}"></label><input class="input" name="loginId" required autofocus autocomplete="username"></div>
+    <div class="field"><label th:text="#{signup.password}"></label><input class="input" type="password" name="password" required autocomplete="current-password"></div>
+    <button class="btn primary lg block" type="submit" th:text="#{login.submit}"></button>
+  </form>
+  <div class="auth-alt"><span th:text="#{login.noAccount}"></span> <a th:href="@{/signup}" th:text="#{login.toSignup}"></a></div>
+</div>
+</body>
+</html>

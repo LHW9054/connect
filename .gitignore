@@ -1,0 +1,10 @@
+target/
+logs/
+connect.pid
+.DS_Store
+.idea/
+*.iml
+# パスワード・管理者アカウント（Git管理外）
+application-local.properties
+
+node_modules

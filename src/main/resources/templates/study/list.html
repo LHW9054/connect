@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'study')}">
+<head><title th:text="#{nav.study} + ' | Connect'">Study</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div><h1 th:text="#{study.title}"></h1><p th:text="#{study.desc}"></p></div>
+    <div class="actions"><a class="btn primary" th:href="@{/study/new}"><svg th:replace="~{fragments/icons :: plus}"></svg><span th:text="#{study.new}"></span></a></div>
+  </div>
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-head">
+        <form method="get" th:action="@{/study}" style="display:flex;gap:8px;flex-wrap:wrap;width:100%">
+          <select class="input" name="member" style="width:auto" onchange="this.form.submit()">
+            <option value="" th:text="#{study.allMembers}"></option>
+            <option th:each="m : ${memberList}" th:value="${m.id}" th:text="${m.name}" th:selected="${selMember == m.id}"></option>
+          </select>
+          <select class="input" name="category" style="width:auto" onchange="this.form.submit()">
+            <option value="" th:text="#{study.allCategories}"></option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="#{study.cat.__${c}__}" th:selected="${selCategory == c}"></option>
+          </select>
+        </form>
+      </div>
+      <div class="card-body tight">
+        <table class="tbl">
+          <thead><tr><th th:text="#{study.f.date}"></th><th th:text="#{study.f.title}"></th><th th:text="#{study.f.category}"></th><th th:text="#{members.name}"></th><th class="r" th:text="#{study.f.minutes}"></th></tr></thead>
+          <tbody>
+            <tr th:each="s : ${logs}">
+              <td class="num" style="white-space:nowrap" th:text="${#temporals.format(s.studyDate, 'MM/dd (E)')}"></td>
+              <td><a class="row-link" th:href="@{/study/{id}(id=${s.id})}" th:text="${s.title}"></a></td>
+              <td><span class="chip" th:text="#{study.cat.__${s.category}__}"></span></td>
+              <td><div class="person"><span class="avatar sm" th:classappend="${s.dept}" th:text="${#strings.substring(s.memberName,0,1)}"></span><span th:text="${s.memberName}"></span></div></td>
+              <td class="num r" th:text="${s.minutes} + #{unit.min}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(logs)}"><td colspan="5"><div class="empty" th:text="#{study.empty}"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card stat"><div class="ico orange"><svg th:replace="~{fragments/icons :: book}"></svg></div>
+        <div><div class="label" th:text="#{home.stat.myStudy}"></div><div class="value"><span th:text="${#numbers.formatDecimal(myMinutes / 60.0, 1, 1)}"></span><small th:text="#{unit.hour}"></small></div></div></div>
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.ranking}"></h2></div>
+        <div style="padding:6px 0">
+          <div class="rank" th:each="r, st : ${ranking}" th:with="max=${ranking[0]['total']}">
+            <span class="no" th:text="${st.count}"></span>
+            <span style="width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" th:text="${r['name']}"></span>
+            <span class="bar"><i th:style="'width:' + ${r['total'] * 100 / max} + '%'"></i></span>
+            <span class="h" th:text="${#numbers.formatDecimal(r['total'] / 60.0, 1, 1)} + 'h'"></span>
+          </div>
+          <div class="empty" th:if="${#lists.isEmpty(ranking)}" th:text="#{study.noRanking}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

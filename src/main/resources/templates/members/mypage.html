@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'mypage')}">
+<head><title th:text="#{nav.mypage} + ' | Connect'">My page</title></head>
+<body>
+<main>
+  <div class="alert err" th:if="${error}" th:text="#{${error}}"></div>
+  <div class="grid g-2" style="max-width:1000px">
+    <div class="card">
+      <div class="card-body" style="display:flex;gap:16px;align-items:center">
+        <span class="avatar lg" th:classappend="${me.dept}" th:text="${me.initial()}"></span>
+        <div><div class="muted" style="font-size:12px" th:text="${me.nameKana}"></div>
+          <h2 th:text="${me.name}"></h2>
+          <div style="margin-top:4px"><span class="chip" th:classappend="${me.dept}" th:text="#{dept.__${me.dept}__}"></span>
+            <span class="chip ADMIN" th:if="${me.admin}">ADMIN</span></div></div>
+      </div>
+      <dl class="detail-grid" style="margin:0;border-top:1px solid var(--line)">
+        <dt th:text="#{signup.loginId}"></dt><dd th:text="${me.loginId}"></dd>
+        <dt th:text="#{signup.position}"></dt><dd th:text="${me.position ?: '-'}"></dd>
+        <dt th:text="#{signup.email}"></dt><dd th:text="${me.email ?: '-'}"></dd>
+        <dt th:text="#{signup.phone}" style="border-bottom:0"></dt><dd style="border-bottom:0" th:text="${me.phone ?: '-'}"></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 th:text="#{mypage.password}"></h2></div>
+      <div class="card-body">
+        <form class="form" method="post" th:action="@{/mypage/password}">
+          <div class="field"><label th:text="#{mypage.current}"></label><input class="input" type="password" name="current" required autocomplete="current-password"></div>
+          <div class="field"><label th:text="#{mypage.new}"></label><input class="input" type="password" name="password" required minlength="8" autocomplete="new-password"></div>
+          <div class="field"><label th:text="#{signup.password2}"></label><input class="input" type="password" name="password2" required minlength="8" autocomplete="new-password"></div>
+          <div class="form-actions"><button class="btn primary" type="submit" th:text="#{common.save}"></button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

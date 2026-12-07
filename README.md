@@ -1,0 +1,91 @@
+# Connect
+
+[日本語](#日本語) | [한국어](#한국어)
+
+## 日本語
+
+営業とエンジニアの訪問予定、勤怠、学習記録を一か所で共有する社内ポータルです。画面のデータはすべて架空のものです。
+
+| | |
+|---|---|
+| **期間** | 2026.12 |
+| **人数** | 個人プロジェクト |
+| **技術** | Java 17, Spring Boot 4, Spring Security, Thymeleaf, MySQL |
+
+### 担当したこと
+
+- 訪問スケジュール（月間カレンダー、同行エンジニアの表示）
+- 出退勤の打刻と月間勤怠表、チームの出勤状況
+- 学習記録とランキング、掲示板
+- 会員登録の承認と権限の管理
+
+### ポイント
+
+- 登録後、管理者が承認するまでログインできません
+- Spring Security で管理者画面を保護し、投稿の削除は本人か管理者に限定しています
+- パスワードは BCrypt で保存します
+
+### 画面
+
+| ダッシュボード | 訪問スケジュール |
+|---|---|
+| ![ダッシュボード](docs/dashboard.png) | ![訪問スケジュール](docs/schedule.png) |
+
+| 勤怠 | 会員承認 |
+|---|---|
+| ![勤怠](docs/attendance.png) | ![会員承認](docs/members.png) |
+
+
+### 動かし方
+
+```bash
+cd src/main/resources && cp application-local.properties.example application-local.properties && cd -
+./mvnw spring-boot:run
+```
+
+http://localhost:8200 設定ファイルに MySQL のパスワードと最初の管理者アカウントを入力してから起動します。DB `connect` は自動で作成されます。
+
+---
+
+## 한국어
+
+영업과 엔지니어의 방문 일정, 근태, 학습 기록을 한곳에서 공유하는 사내 포털입니다. 화면의 데이터는 모두 가상입니다.
+
+| | |
+|---|---|
+| **기간** | 2026.12 |
+| **인원** | 개인 프로젝트 |
+| **기술** | Java 17, Spring Boot 4, Spring Security, Thymeleaf, MySQL |
+
+### 담당한 부분
+
+- 방문 일정 (월 달력, 동행 엔지니어 표시)
+- 출퇴근 기록과 월간 근무표, 팀 출근 현황
+- 학습 기록과 순위, 게시판
+- 회원가입 승인과 권한 관리
+
+### 포인트
+
+- 가입 후 관리자가 승인해야 로그인할 수 있습니다
+- Spring Security로 관리자 화면을 보호하고, 글 삭제는 본인과 관리자만 할 수 있습니다
+- 비밀번호는 BCrypt로 저장합니다
+
+### 화면
+
+| 대시보드 | 방문 일정 |
+|---|---|
+| ![대시보드](docs/dashboard.png) | ![방문 일정](docs/schedule.png) |
+
+| 근태 | 회원 승인 |
+|---|---|
+| ![근태](docs/attendance.png) | ![회원 승인](docs/members.png) |
+
+
+### 실행 방법
+
+```bash
+cd src/main/resources && cp application-local.properties.example application-local.properties && cd -
+./mvnw spring-boot:run
+```
+
+http://localhost:8200 설정 파일에 MySQL 비밀번호와 첫 관리자 계정을 넣고 실행합니다. DB `connect`는 자동으로 만들어집니다.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'schedule')}">
+<head><title th:text="#{nav.schedule} + ' | Connect'">Schedule</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <span class="chip" th:classappend="${v.status}" th:text="#{visit.status.__${v.status}__}"></span>
+        <span class="chip" th:text="#{visit.purpose.__${v.purpose}__}"></span>
+      </div>
+      <h1 th:text="${v.client}"></h1>
+      <p th:text="${v.title}"></p>
+    </div>
+    <div class="actions">
+      <a class="btn" th:href="@{/schedule(ym=${#temporals.format(v.startAt, 'yyyy-MM')})}" th:text="#{common.backToList}"></a>
+      <a class="btn" th:href="@{/schedule/{id}/edit(id=${v.id})}" th:text="#{common.edit}"></a>
+      <form th:if="${me.admin or me.id == v.createdBy}" th:action="@{/schedule/{id}/delete(id=${v.id})}" method="post" class="inline" th:attr="data-confirm=#{common.confirmDelete}">
+        <button class="btn danger" type="submit" th:text="#{common.delete}"></button>
+      </form>
+    </div>
+  </div>
+  <div class="grid g-main">
+    <div class="card">
+      <dl class="detail-grid" style="margin:0">
+        <dt th:text="#{schedule.f.date}"></dt>
+        <dd class="num"><b th:text="${#temporals.format(v.startAt, #messages.msg('fmt.dateLong'))}"></b>
+          <span th:text="${#temporals.format(v.startAt, 'HH:mm')} + ' – ' + ${#temporals.format(v.endAt, 'HH:mm')}"></span></dd>
+        <dt th:text="#{schedule.f.client}"></dt><dd th:text="${v.client}"></dd>
+        <dt th:text="#{schedule.f.location}"></dt><dd><span th:text="${v.location ?: '-'}"></span></dd>
+        <dt th:text="#{schedule.f.purpose}"></dt><dd th:text="#{visit.purpose.__${v.purpose}__}"></dd>
+        <dt th:text="#{schedule.f.memo}" style="border-bottom:0"></dt>
+        <dd style="border-bottom:0"><div class="prose" th:text="${v.memo ?: '-'}"></div></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 th:text="#{schedule.members}"></h2></div>
+      <div class="card-body stack" style="gap:16px">
+        <div class="person"><span class="avatar SALES" th:text="${#strings.substring(v.salesName,0,1)}"></span>
+          <div><b th:text="${v.salesName}"></b><small th:text="#{schedule.f.sales}"></small></div></div>
+        <div class="person" th:if="${v.geName != null}"><span class="avatar GE" th:text="${#strings.substring(v.geName,0,1)}"></span>
+          <div><b th:text="${v.geName}"></b><small th:text="#{schedule.f.ge}"></small></div></div>
+        <div class="muted" th:if="${v.geName == null}" th:text="#{schedule.noGe}"></div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

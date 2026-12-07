@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'study')}">
+<head><title th:text="#{nav.study} + ' | Connect'">Study</title></head>
+<body>
+<main>
+  <div class="page-head"><div><h1 th:text="#{study.new}"></h1><p th:text="#{study.formDesc}"></p></div></div>
+  <div class="alert err" th:if="${error}" th:text="#{${error}}"></div>
+  <div class="card" style="max-width:860px">
+    <div class="card-body">
+      <form class="form" method="post" th:action="@{/study}">
+        <div class="field"><label><span th:text="#{study.f.title}"></span><span class="req">*</span></label>
+          <input class="input" name="title" required maxlength="200" th:value="${f['title']}" th:placeholder="#{study.ph.title}"></div>
+        <div class="row three">
+          <div class="field"><label th:text="#{study.f.date}"></label><input class="input" type="date" name="studyDate" required th:value="${f['studyDate']}"></div>
+          <div class="field"><label th:text="#{study.f.category}"></label>
+            <select class="input" name="category"><option th:each="c : ${categories}" th:value="${c}" th:text="#{study.cat.__${c}__}" th:selected="${f['category'] == c}"></option></select></div>
+          <div class="field"><label th:text="#{study.f.minutes}"></label><input class="input" type="number" min="0" max="1440" step="5" name="minutes" th:value="${f['minutes']}"></div>
+        </div>
+        <div class="field"><label th:text="#{study.f.content}"></label>
+          <textarea class="input" name="content" style="min-height:260px" th:placeholder="#{study.ph.content}" th:text="${f['content']}"></textarea></div>
+        <div class="form-actions">
+          <a class="btn" th:href="@{/study}" th:text="#{common.cancel}"></a>
+          <button class="btn primary" type="submit" th:text="#{common.save}"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

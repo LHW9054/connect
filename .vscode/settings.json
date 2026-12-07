@@ -1,0 +1,63 @@
+{
+  // ---- 表示 ----
+  "files.exclude": {
+    "target": true,
+    "logs": true,
+    ".mvn": true,
+    "connect.pid": true,
+    "**/.DS_Store": true
+  },
+  "search.exclude": {
+    "target": true,
+    "logs": true
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "pom.xml": "mvnw, mvnw.cmd",
+    "start.sh": "stop.sh",
+    "README.md": ".gitignore, .editorconfig",
+    "application.properties": "application-local.properties, application-local.properties.example",
+    "messages_ja.properties": "messages.properties"
+  },
+
+  // ---- ファイル ----
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // ---- Java / Spring Boot ----
+  "java.jdt.ls.java.home": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
+  "java.configuration.runtimes": [
+    { "name": "JavaSE-17", "path": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home", "default": true }
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.import.gradle.enabled": false,
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.tabSize": 2
+  },
+  "[css]": { "editor.tabSize": 2 },
+  "[javascript]": { "editor.tabSize": 2 },
+  "html.format.wrapLineLength": 0,
+
+  // ---- DB (SQLTools) : パスワードは接続時に入力 ----
+  "sqltools.connections": [
+    {
+      "name": "connect (ローカル)",
+      "driver": "MySQL",
+      "server": "localhost",
+      "port": 3306,
+      "database": "connect",
+      "username": "root",
+      "askForPassword": true
+    }
+  ],
+  "sqltools.useNodeRuntime": false
+}

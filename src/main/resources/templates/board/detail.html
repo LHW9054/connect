@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'board')}">
+<head><title th:text="#{nav.board} + ' | Connect'">Board</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <div style="margin-bottom:6px"><span class="chip" th:classappend="${p.category}" th:text="#{post.cat.__${p.category}__}"></span></div>
+      <h1 th:text="${p.title}"></h1>
+    </div>
+    <div class="actions">
+      <a class="btn" th:href="@{/board}" th:text="#{common.backToList}"></a>
+      <form th:if="${me.admin or me.id == p.memberId}" th:action="@{/board/{id}/delete(id=${p.id})}" method="post" class="inline" th:attr="data-confirm=#{common.confirmDelete}">
+        <button class="btn danger" type="submit" th:text="#{common.delete}"></button>
+      </form>
+    </div>
+  </div>
+  <div class="card" style="max-width:900px">
+    <div class="card-head">
+      <div class="person"><span class="avatar" th:classappend="${p.dept}" th:text="${#strings.substring(p.memberName,0,1)}"></span>
+        <div><b th:text="${p.memberName}"></b><small th:text="#{dept.__${p.dept}__}"></small></div></div>
+      <div class="more sub num" th:text="${#temporals.format(p.createdAt, 'yyyy/MM/dd HH:mm')} + ' · ' + #{board.f.views} + ' ' + ${p.views}"></div>
+    </div>
+    <div class="card-body"><div class="prose" th:text="${p.content}"></div></div>
+  </div>
+
+  <div class="card" style="max-width:900px;margin-top:20px" id="comments">
+    <div class="card-head"><h2 th:text="#{board.comments} + ' ' + ${#lists.size(comments)}"></h2></div>
+    <div class="comment" th:each="c : ${comments}">
+      <span class="avatar sm" th:classappend="${c.dept}" th:text="${#strings.substring(c.memberName,0,1)}"></span>
+      <div class="body">
+        <div class="meta"><b th:text="${c.memberName}"></b><span th:text="${#temporals.format(c.createdAt, 'MM/dd HH:mm')}"></span>
+          <form th:if="${me.admin or me.id == c.memberId}" th:action="@{/board/comments/{cid}/delete(cid=${c.id})}" method="post" class="inline" th:attr="data-confirm=#{common.confirmDelete}">
+            <button class="btn sm danger" type="submit" style="padding:0 6px;border:0" th:text="#{common.delete}"></button>
+          </form></div>
+        <div class="prose" style="font-size:14px" th:text="${c.content}"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <form th:action="@{/board/{id}/comments(id=${p.id})}" method="post" style="display:flex;gap:10px;align-items:flex-end">
+        <textarea class="input" name="content" required style="min-height:70px" th:placeholder="#{board.ph.comment}"></textarea>
+        <button class="btn primary" type="submit" th:text="#{board.commentPost}"></button>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

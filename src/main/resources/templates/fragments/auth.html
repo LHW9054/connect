@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html th:fragment="auth(title, content)" lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:replace="${title}">Connect</title>
+  <link rel="icon" th:href="@{/img/favicon.svg}" type="image/svg+xml">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-side">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div><div class="brand-name">Connect</div><div class="brand-sub"><span th:text="#{brand.office}"></span></div></div>
+    </div>
+    <div class="auth-copy">
+      <div class="eyebrow">Office Portal</div>
+      <h1 th:utext="#{auth.headline}"></h1>
+      <p th:text="#{auth.lead}"></p>
+      <div class="feature">
+        <div><svg th:replace="~{fragments/icons :: calendar}"></svg><span th:text="#{auth.f1}"></span></div>
+        <div><svg th:replace="~{fragments/icons :: clock}"></svg><span th:text="#{auth.f2}"></span></div>
+        <div><svg th:replace="~{fragments/icons :: book}"></svg><span th:text="#{auth.f3}"></span></div>
+        <div><svg th:replace="~{fragments/icons :: chat}"></svg><span th:text="#{auth.f4}"></span></div>
+      </div>
+    </div>
+    <div class="auth-foot">© 2026 Connect</div>
+  </section>
+  <section class="auth-main">
+    <div th:replace="${content}"></div>
+  </section>
+</div>
+</body>
+</html>

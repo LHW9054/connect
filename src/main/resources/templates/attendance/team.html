@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'team')}">
+<head><title th:text="#{nav.team} + ' | Connect'">Team</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div><h1 th:text="#{team.title}"></h1><p th:text="#{team.desc}"></p></div>
+    <div class="actions">
+      <div class="month-nav">
+        <a class="btn sm" th:href="@{/attendance/team(date=${prev})}"><svg th:replace="~{fragments/icons :: left}"></svg></a>
+        <span class="cur" style="font-size:16px" th:text="${#temporals.format(date, #messages.msg('fmt.dateLong'))}"></span>
+        <a class="btn sm" th:href="@{/attendance/team(date=${next})}"><svg th:replace="~{fragments/icons :: right}"></svg></a>
+        <a class="btn sm" th:href="@{/attendance/team}" th:text="#{common.today}"></a>
+      </div>
+    </div>
+  </div>
+  <section class="grid g-3" style="margin-bottom:20px">
+    <div class="card stat"><div class="ico green"><svg th:replace="~{fragments/icons :: check}"></svg></div>
+      <div><div class="label" th:text="#{att.state.in}"></div><div class="value"><span th:text="${inCount}"></span><small th:text="#{unit.person}"></small></div></div></div>
+    <div class="card stat"><div class="ico blue"><svg th:replace="~{fragments/icons :: logout}"></svg></div>
+      <div><div class="label" th:text="#{att.state.done}"></div><div class="value"><span th:text="${outCount}"></span><small th:text="#{unit.person}"></small></div></div></div>
+    <div class="card stat"><div class="ico orange"><svg th:replace="~{fragments/icons :: user}"></svg></div>
+      <div><div class="label" th:text="#{att.state.none}"></div><div class="value"><span th:text="${noneCount}"></span><small th:text="#{unit.person}"></small></div></div></div>
+  </section>
+  <div class="card">
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr><th th:text="#{members.name}"></th><th th:text="#{members.dept}"></th><th th:text="#{team.state}"></th>
+          <th th:text="#{att.in}"></th><th th:text="#{att.out}"></th><th class="r" th:text="#{att.worked}"></th><th th:text="#{att.type}"></th><th th:text="#{att.note}"></th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rows}">
+            <td><div class="person"><span class="avatar sm" th:classappend="${r.member.dept}" th:text="${r.member.initial()}"></span><b th:text="${r.member.name}"></b></div></td>
+            <td><span class="chip" th:classappend="${r.member.dept}" th:text="#{dept.__${r.member.dept}__}"></span></td>
+            <td>
+              <span class="chip none" th:if="${r.att == null}" th:text="#{att.state.none}"></span>
+              <span class="chip on" th:if="${r.att != null and r.att.clockOut == null}" th:text="'● ' + #{att.state.in}"></span>
+              <span class="chip off" th:if="${r.att != null and r.att.clockOut != null}" th:text="#{att.state.done}"></span>
+            </td>
+            <td class="num" th:text="${r.att != null and r.att.clockIn != null} ? ${#temporals.format(r.att.clockIn, 'HH:mm')} : '-'"></td>
+            <td class="num" th:text="${r.att != null and r.att.clockOut != null} ? ${#temporals.format(r.att.clockOut, 'HH:mm')} : '-'"></td>
+            <td class="num r" th:text="${r.att != null} ? ${r.att.workedText()} : '-'"></td>
+            <td><span class="chip" th:if="${r.att != null}" th:text="#{work.__${r.att.workType}__}"></span></td>
+            <td class="sub" th:text="${r.att != null} ? ${r.att.note} : ''"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(rows)}"><td colspan="8"><div class="empty" th:text="#{members.empty}"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

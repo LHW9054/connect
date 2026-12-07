@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "▶ サーバー起動",
+      "type": "shell",
+      "command": "./start.sh",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "■ サーバー停止",
+      "type": "shell",
+      "command": "./stop.sh",
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "🔄 再起動（変更を反映）",
+      "type": "shell",
+      "command": "./stop.sh; ./start.sh",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "📜 ログを見る",
+      "type": "shell",
+      "command": "tail -n 100 -f logs/out.log",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "🌐 ブラウザで開く",
+      "type": "shell",
+      "command": "open http://localhost:8200",
+      "problemMatcher": [],
+      "presentation": { "reveal": "never" }
+    }
+  ]
+}

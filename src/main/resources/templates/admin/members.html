@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'admin')}">
+<head><title th:text="#{nav.admin} + ' | Connect'">Admin</title></head>
+<body>
+<main>
+  <div class="page-head"><div><h1 th:text="#{admin.title}"></h1><p th:text="#{admin.desc}"></p></div></div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-head"><h2 th:text="#{admin.pending}"></h2><span class="chip PENDING" th:text="${#lists.size(pending)}"></span></div>
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr><th th:text="#{members.name}"></th><th th:text="#{signup.loginId}"></th><th th:text="#{members.dept}"></th>
+          <th th:text="#{signup.email}"></th><th th:text="#{admin.appliedAt}"></th><th class="r"></th></tr></thead>
+        <tbody>
+          <tr th:each="m : ${pending}">
+            <td><div class="person"><span class="avatar sm" th:classappend="${m.dept}" th:text="${m.initial()}"></span>
+              <div><b th:text="${m.name}"></b><small th:text="${m.nameKana}"></small></div></div></td>
+            <td class="num" th:text="${m.loginId}"></td>
+            <td><span class="chip" th:classappend="${m.dept}" th:text="#{dept.__${m.dept}__}"></span> <span class="sub" th:text="${m.position}"></span></td>
+            <td class="sub" th:text="${m.email ?: '-'}"></td>
+            <td class="num sub" th:text="${#temporals.format(m.createdAt, 'MM/dd HH:mm')}"></td>
+            <td class="r" style="white-space:nowrap">
+              <form th:action="@{/admin/members/{id}/status(id=${m.id})}" method="post" class="inline"><input type="hidden" name="status" value="ACTIVE">
+                <button class="btn sm ok" type="submit" th:text="#{admin.approve}"></button></form>
+              <form th:action="@{/admin/members/{id}/status(id=${m.id})}" method="post" class="inline" th:attr="data-confirm=#{admin.confirmReject}"><input type="hidden" name="status" value="REJECTED">
+                <button class="btn sm danger" type="submit" th:text="#{admin.reject}"></button></form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(pending)}"><td colspan="6"><div class="empty" th:text="#{admin.noPending}"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2 th:text="#{admin.all}"></h2></div>
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr><th th:text="#{members.name}"></th><th th:text="#{signup.loginId}"></th><th th:text="#{admin.deptPosition}"></th>
+          <th th:text="#{admin.status}"></th><th th:text="#{admin.role}"></th><th class="r"></th></tr></thead>
+        <tbody>
+          <tr th:each="m : ${all}">
+            <td><div class="person"><span class="avatar sm" th:classappend="${m.dept}" th:text="${m.initial()}"></span><b th:text="${m.name}"></b></div></td>
+            <td class="num sub" th:text="${m.loginId}"></td>
+            <td>
+              <form th:action="@{/admin/members/{id}/dept(id=${m.id})}" method="post" style="display:flex;gap:6px">
+                <select class="input" name="dept" style="width:auto;padding:5px 8px;font-size:12.5px">
+                  <option th:each="d : ${depts}" th:value="${d}" th:text="#{dept.__${d}__}" th:selected="${m.dept == d}"></option>
+                </select>
+                <input class="input" name="position" th:value="${m.position}" style="width:120px;padding:5px 8px;font-size:12.5px" th:placeholder="#{signup.position}">
+                <button class="btn sm" type="submit" th:text="#{common.save}"></button>
+              </form>
+            </td>
+            <td><span class="chip" th:classappend="${m.status}" th:text="#{status.__${m.status}__}"></span></td>
+            <td><span class="chip" th:classappend="${m.role}" th:text="${m.role}"></span></td>
+            <td class="r" style="white-space:nowrap">
+              <th:block th:if="${m.id != me.id}">
+                <form th:action="@{/admin/members/{id}/role(id=${m.id})}" method="post" class="inline">
+                  <input type="hidden" name="role" th:value="${m.admin} ? 'USER' : 'ADMIN'">
+                  <button class="btn sm" type="submit" th:text="${m.admin} ? #{admin.revokeAdmin} : #{admin.makeAdmin}"></button></form>
+                <form th:if="${m.active}" th:action="@{/admin/members/{id}/status(id=${m.id})}" method="post" class="inline" th:attr="data-confirm=#{admin.confirmStop}">
+                  <input type="hidden" name="status" value="REJECTED"><button class="btn sm danger" type="submit" th:text="#{admin.stop}"></button></form>
+                <form th:unless="${m.active}" th:action="@{/admin/members/{id}/status(id=${m.id})}" method="post" class="inline">
+                  <input type="hidden" name="status" value="ACTIVE"><button class="btn sm ok" type="submit" th:text="#{admin.approve}"></button></form>
+              </th:block>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

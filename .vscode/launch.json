@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "🐞 Connect（デバッグ実行）",
+      "request": "launch",
+      "mainClass": "com.example.connect.ConnectApplication",
+      "projectName": "connect",
+      "preLaunchTask": "■ サーバー停止",
+      "console": "integratedTerminal"
+    }
+  ]
+}

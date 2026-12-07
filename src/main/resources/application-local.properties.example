@@ -1,0 +1,6 @@
+# application-local.properties にコピーして値を設定してください（Git管理外）
+spring.datasource.password=MySQLのrootパスワード
+
+# 初期管理者アカウント（初回起動時に自動作成）
+connect.admin.login-id=admin
+connect.admin.password=8文字以上のパスワード

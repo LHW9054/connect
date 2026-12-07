@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'members')}">
+<head><title th:text="#{nav.members} + ' | Connect'">Members</title></head>
+<body>
+<main>
+  <div class="page-head"><div><h1 th:text="#{members.title}"></h1><p th:text="#{members.desc}"></p></div></div>
+  <th:block th:each="e : ${byDept}">
+    <div class="dept-title"><span class="chip" th:classappend="${e.key}" th:text="#{dept.__${e.key}__}"></span>
+      <span th:text="#{dept.desc.__${e.key}__}"></span><span class="count" th:text="${#lists.size(e.value)} + #{unit.person}"></span></div>
+    <div class="people-grid">
+      <div class="card person-card" th:each="m : ${e.value}">
+        <span class="avatar lg" th:classappend="${m.dept}" th:text="${m.initial()}"></span>
+        <div style="min-width:0">
+          <div class="kana" th:text="${m.nameKana}"></div>
+          <div class="name"><span th:text="${m.name}"></span> <span class="chip ADMIN" th:if="${m.admin}">ADMIN</span></div>
+          <div class="sub" style="font-size:12.5px" th:text="${m.position ?: #messages.msg('dept.' + m.dept)}"></div>
+          <div class="info">
+            <span th:if="${m.email != null}">✉ <a th:href="'mailto:' + ${m.email}" th:text="${m.email}"></a></span>
+            <span th:if="${m.phone != null}" th:text="'☎ ' + ${m.phone}"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card empty" th:if="${#lists.isEmpty(e.value)}" th:text="#{members.empty}"></div>
+  </th:block>
+</main>
+</body>
+</html>

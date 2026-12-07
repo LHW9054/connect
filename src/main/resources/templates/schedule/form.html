@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'schedule')}">
+<head><title th:text="#{nav.schedule} + ' | Connect'">Schedule</title></head>
+<body>
+<main th:with="editing=${f['id'] != null}">
+  <div class="page-head">
+    <div>
+      <h1 th:text="${editing} ? #{schedule.edit} : #{schedule.new}"></h1>
+      <p th:text="#{schedule.formDesc}"></p>
+    </div>
+  </div>
+  <div class="alert err" th:if="${error}" th:text="#{${error}}"></div>
+  <div class="card" style="max-width:860px">
+    <div class="card-body">
+      <form class="form" method="post" th:action="${editing} ? @{/schedule/{id}(id=${f['id']})} : @{/schedule}">
+        <div class="row">
+          <div class="field"><label><span th:text="#{schedule.f.client}"></span><span class="req">*</span></label>
+            <input class="input" name="client" required maxlength="200" th:value="${f['client']}" th:placeholder="#{schedule.ph.client}"></div>
+          <div class="field"><label th:text="#{schedule.f.location}"></label>
+            <input class="input" name="location" maxlength="200" th:value="${f['location']}" th:placeholder="#{schedule.ph.location}"></div>
+        </div>
+        <div class="field"><label><span th:text="#{schedule.f.title}"></span><span class="req">*</span></label>
+          <input class="input" name="title" required maxlength="200" th:value="${f['title']}" th:placeholder="#{schedule.ph.title}"></div>
+        <div class="row three">
+          <div class="field"><label><span th:text="#{schedule.f.date}"></span><span class="req">*</span></label>
+            <input class="input" type="date" name="date" required th:value="${f['date']}"></div>
+          <div class="field"><label th:text="#{schedule.f.start}"></label>
+            <input class="input" type="time" name="startTime" required th:value="${f['startTime']}"></div>
+          <div class="field"><label th:text="#{schedule.f.end}"></label>
+            <input class="input" type="time" name="endTime" required th:value="${f['endTime']}"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label><span th:text="#{schedule.f.sales}"></span><span class="req">*</span></label>
+            <select class="input" name="salesId" required>
+              <option th:each="m : ${salesList}" th:value="${m.id}" th:text="${m.name} + ' (' + #{dept.__${m.dept}__} + ')'"
+                      th:selected="${f['salesId'] != null and #strings.toString(f['salesId']) == #strings.toString(m.id)}"></option>
+            </select>
+            <div class="hint" th:if="${#lists.isEmpty(salesList)}" th:text="#{schedule.noSales}"></div></div>
+          <div class="field"><label th:text="#{schedule.f.ge}"></label>
+            <select class="input" name="geId">
+              <option value="" th:text="#{schedule.noGe}"></option>
+              <option th:each="m : ${geList}" th:value="${m.id}" th:text="${m.name}"
+                      th:selected="${f['geId'] != null and #strings.toString(f['geId']) == #strings.toString(m.id)}"></option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label th:text="#{schedule.f.purpose}"></label>
+            <select class="input" name="purpose">
+              <option th:each="p : ${purposes}" th:value="${p}" th:text="#{visit.purpose.__${p}__}" th:selected="${f['purpose'] == p}"></option>
+            </select></div>
+          <div class="field" th:if="${editing}"><label th:text="#{schedule.f.status}"></label>
+            <select class="input" name="status">
+              <option th:each="s : ${statuses}" th:value="${s}" th:text="#{visit.status.__${s}__}" th:selected="${f['status'] == s}"></option>
+            </select></div>
+        </div>
+        <div class="field"><label th:text="#{schedule.f.memo}"></label>
+          <textarea class="input" name="memo" th:placeholder="#{schedule.ph.memo}" th:text="${f['memo']}"></textarea></div>
+        <div class="form-actions">
+          <a class="btn" th:href="${editing} ? @{/schedule/{id}(id=${f['id']})} : @{/schedule}" th:text="#{common.cancel}"></a>
+          <button class="btn primary" type="submit" th:text="#{common.save}"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

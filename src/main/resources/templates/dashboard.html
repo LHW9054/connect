@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'home')}">
+<head><title th:text="#{nav.home} + ' | Connect'">Dashboard</title></head>
+<body>
+<main>
+  <!-- あいさつ + 出退勤ボタン -->
+  <section class="hero">
+    <div style="position:relative;z-index:1">
+      <h1 th:text="#{home.hello(${me.name})}">おはようございます</h1>
+      <p th:text="#{home.sub}">今日も一日よろしくお願いします。</p>
+    </div>
+    <div class="punch">
+      <th:block th:if="${myAtt == null or myAtt.clockIn == null}">
+        <div class="punch-state"><span th:text="#{att.state.none}"></span><b>--:--</b></div>
+        <form th:action="@{/attendance/in}" method="post" style="display:flex;gap:8px">
+          <input type="hidden" name="back" value="/">
+          <select name="workType">
+            <option th:each="t : ${workTypes}" th:value="${t}" th:text="#{work.__${t}__}"></option>
+          </select>
+          <button class="btn ok lg" type="submit"><svg th:replace="~{fragments/icons :: clock}"></svg><span th:text="#{att.clockIn}"></span></button>
+        </form>
+      </th:block>
+      <th:block th:if="${myAtt != null and myAtt.clockIn != null and myAtt.clockOut == null}">
+        <div class="punch-state"><span th:text="#{att.state.in}"></span><b th:text="${#temporals.format(myAtt.clockIn, 'HH:mm')}"></b></div>
+        <form th:action="@{/attendance/out}" method="post">
+          <input type="hidden" name="back" value="/">
+          <button class="btn out lg" type="submit"><svg th:replace="~{fragments/icons :: logout}"></svg><span th:text="#{att.clockOut}"></span></button>
+        </form>
+      </th:block>
+      <th:block th:if="${myAtt != null and myAtt.clockOut != null}">
+        <div class="punch-state"><span th:text="#{att.state.done}"></span>
+          <b th:text="${#temporals.format(myAtt.clockIn, 'HH:mm')} + ' – ' + ${#temporals.format(myAtt.clockOut, 'HH:mm')}"></b></div>
+      </th:block>
+    </div>
+  </section>
+
+  <!-- サマリー -->
+  <section class="grid g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="ico blue"><svg th:replace="~{fragments/icons :: briefcase}"></svg></div>
+      <div><div class="label" th:text="#{home.stat.todayVisits}"></div><div class="value"><span th:text="${#lists.size(todayVisits)}">0</span><small th:text="#{unit.count}"></small></div></div></div>
+    <div class="card stat"><div class="ico purple"><svg th:replace="~{fragments/icons :: calendar}"></svg></div>
+      <div><div class="label" th:text="#{home.stat.weekVisits}"></div><div class="value"><span th:text="${weekVisitCount}">0</span><small th:text="#{unit.count}"></small></div></div></div>
+    <div class="card stat"><div class="ico green"><svg th:replace="~{fragments/icons :: team}"></svg></div>
+      <div><div class="label" th:text="#{home.stat.present}"></div><div class="value"><span th:text="${#lists.size(teamAtt)}">0</span><small th:text="'/ ' + ${activeCount}"></small></div></div></div>
+    <div class="card stat"><div class="ico orange"><svg th:replace="~{fragments/icons :: book}"></svg></div>
+      <div><div class="label" th:text="#{home.stat.myStudy}"></div><div class="value"><span th:text="${#numbers.formatDecimal(myStudyMinutes / 60.0, 1, 1)}">0</span><small th:text="#{unit.hour}"></small></div></div></div>
+  </section>
+
+  <section class="grid g-main">
+    <div class="stack">
+      <!-- 今日の訪問 -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.todayVisits}"></h2>
+          <a class="more" th:href="@{/schedule/new}">+ <span th:text="#{schedule.new}"></span></a></div>
+        <div class="card-body tight">
+          <a class="visit-item" th:each="v : ${todayVisits}" th:href="@{/schedule/{id}(id=${v.id})}">
+            <div class="visit-time"><b th:text="${#temporals.format(v.startAt, 'HH:mm')}"></b><small th:text="'~ ' + ${#temporals.format(v.endAt, 'HH:mm')}"></small></div>
+            <div style="flex:1;min-width:0">
+              <div><span class="client" th:text="${v.client}"></span> <span class="chip" th:classappend="${v.status}" th:text="#{visit.status.__${v.status}__}"></span></div>
+              <div class="sub" style="font-size:13px" th:text="${v.title}"></div>
+              <div class="people">
+                <span class="chip SALES" th:text="#{dept.SALES} + ' ' + ${v.salesName}"></span>
+                <span class="chip GE" th:if="${v.geName != null}" th:text="'GE ' + ${v.geName}"></span>
+                <span class="chip" th:if="${v.location != null}" th:text="${v.location}"></span>
+              </div>
+            </div>
+          </a>
+          <div class="empty" th:if="${#lists.isEmpty(todayVisits)}" th:text="#{home.noVisits}"></div>
+        </div>
+      </div>
+
+      <!-- 今後の予定 -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.upcoming}"></h2><a class="more" th:href="@{/schedule}" th:text="#{common.more}"></a></div>
+        <ul class="list">
+          <li th:each="v : ${upcoming}">
+            <div class="date-badge"><small th:text="${#temporals.format(v.startAt, 'M/')}"></small><b th:text="${#temporals.format(v.startAt, 'd')}"></b><small th:text="${#temporals.format(v.startAt, 'E')}"></small></div>
+            <div class="grow">
+              <a class="t" th:href="@{/schedule/{id}(id=${v.id})}" th:text="${v.client} + ' — ' + ${v.title}"></a>
+              <div class="m"><span th:text="${#temporals.format(v.startAt, 'HH:mm')}"></span> · <span th:text="${v.salesName}"></span><span th:if="${v.geName != null}" th:text="' + GE ' + ${v.geName}"></span></div>
+            </div>
+            <span class="chip" th:text="#{visit.purpose.__${v.purpose}__}"></span>
+          </li>
+          <li th:if="${#lists.isEmpty(upcoming)}"><div class="empty grow" th:text="#{home.noUpcoming}"></div></li>
+        </ul>
+      </div>
+
+      <!-- 掲示板の新着 -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.recentPosts}"></h2><a class="more" th:href="@{/board}" th:text="#{common.more}"></a></div>
+        <ul class="list">
+          <li th:each="p : ${recentPosts}">
+            <span class="chip" th:classappend="${p.category}" th:text="#{post.cat.__${p.category}__}"></span>
+            <div class="grow">
+              <a class="t" th:href="@{/board/{id}(id=${p.id})}"><span th:text="${p.title}"></span> <span class="chip new" th:if="${p.new}">NEW</span></a>
+              <div class="m"><span th:text="${p.memberName}"></span> · <span th:text="${#temporals.format(p.createdAt, 'MM/dd HH:mm')}"></span> · 💬 <span th:text="${p.commentCount}"></span></div>
+            </div>
+          </li>
+          <li th:if="${#lists.isEmpty(recentPosts)}"><div class="empty grow" th:text="#{board.empty}"></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- 出勤中のメンバー -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.presence}"></h2><a class="more" th:href="@{/attendance/team}" th:text="#{common.more}"></a></div>
+        <div class="presence">
+          <div class="p" th:each="a : ${teamAtt}">
+            <span class="avatar sm" th:classappend="${a.dept}" th:text="${#strings.substring(a.memberName,0,1)}"></span>
+            <span th:text="${a.memberName}"></span>
+            <span class="dot" th:classappend="${a.clockOut != null} ? 'out'"></span>
+          </div>
+          <div class="empty" style="width:100%" th:if="${#lists.isEmpty(teamAtt)}" th:text="#{home.nobody}"></div>
+        </div>
+      </div>
+
+      <!-- 今月の学習ランキング -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.ranking}"></h2><a class="more" th:href="@{/study}" th:text="#{common.more}"></a></div>
+        <div style="padding:6px 0">
+          <div class="rank" th:each="r, st : ${ranking}" th:with="max=${ranking[0]['total']}">
+            <span class="no" th:text="${st.count}"></span>
+            <span style="width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" th:text="${r['name']}"></span>
+            <span class="bar"><i th:style="'width:' + ${r['total'] * 100 / max} + '%'"></i></span>
+            <span class="h" th:text="${#numbers.formatDecimal(r['total'] / 60.0, 1, 1)} + 'h'"></span>
+          </div>
+          <div class="empty" th:if="${#lists.isEmpty(ranking)}" th:text="#{study.noRanking}"></div>
+        </div>
+      </div>
+
+      <!-- 最近の学習記録 -->
+      <div class="card">
+        <div class="card-head"><h2 th:text="#{home.recentStudy}"></h2><a class="more" th:href="@{/study/new}">+ <span th:text="#{study.new}"></span></a></div>
+        <ul class="list">
+          <li th:each="s : ${recentStudy}">
+            <span class="avatar sm" th:classappend="${s.dept}" th:text="${#strings.substring(s.memberName,0,1)}"></span>
+            <div class="grow">
+              <a class="t" th:href="@{/study/{id}(id=${s.id})}" th:text="${s.title}"></a>
+              <div class="m"><span th:text="${s.memberName}"></span> · <span th:text="#{study.cat.__${s.category}__}"></span> · <span th:text="${s.minutes} + #{unit.min}"></span></div>
+            </div>
+          </li>
+          <li th:if="${#lists.isEmpty(recentStudy)}"><div class="empty grow" th:text="#{study.empty}"></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

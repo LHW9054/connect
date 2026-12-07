@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/auth :: auth(~{::title}, ~{::#box})}">
+<head><title th:text="#{signup.title} + ' | Connect'">Sign up</title></head>
+<body>
+<div class="auth-box wide" id="box">
+  <h2 th:text="#{signup.title}"></h2>
+  <p class="lead" th:text="#{signup.lead}"></p>
+  <div class="alert err" th:if="${errors}"><ul><li th:each="e : ${errors}" th:text="#{${e}}"></li></ul></div>
+  <form class="form" method="post" th:action="@{/signup}">
+    <div class="row">
+      <div class="field"><label><span th:text="#{signup.name}"></span><span class="req">*</span></label>
+        <input class="input" name="name" required maxlength="50" th:value="${f['name']}" th:placeholder="#{signup.ph.name}"></div>
+      <div class="field"><label th:text="#{signup.nameKana}"></label>
+        <input class="input" name="nameKana" maxlength="50" th:value="${f['nameKana']}" th:placeholder="#{signup.ph.kana}"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label><span th:text="#{members.dept}"></span><span class="req">*</span></label>
+        <select class="input" name="dept" required>
+          <option th:each="d : ${depts}" th:value="${d}" th:text="#{dept.__${d}__} + ' — ' + #{dept.desc.__${d}__}" th:selected="${f['dept'] == d}"></option>
+        </select></div>
+      <div class="field"><label th:text="#{signup.position}"></label>
+        <input class="input" name="position" maxlength="50" th:value="${f['position']}" th:placeholder="#{signup.ph.position}"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label th:text="#{signup.email}"></label><input class="input" type="email" name="email" maxlength="100" th:value="${f['email']}"></div>
+      <div class="field"><label th:text="#{signup.phone}"></label><input class="input" name="phone" maxlength="30" th:value="${f['phone']}"></div>
+    </div>
+    <div class="field"><label><span th:text="#{signup.loginId}"></span><span class="req">*</span></label>
+      <input class="input" name="loginId" required pattern="[A-Za-z0-9._\-]{4,50}" th:value="${f['loginId']}" autocomplete="username">
+      <div class="hint" th:text="#{signup.hint.loginId}"></div></div>
+    <div class="row">
+      <div class="field"><label><span th:text="#{signup.password}"></span><span class="req">*</span></label>
+        <input class="input" type="password" name="password" required minlength="8" autocomplete="new-password">
+        <div class="hint" th:text="#{signup.hint.password}"></div></div>
+      <div class="field"><label><span th:text="#{signup.password2}"></span><span class="req">*</span></label>
+        <input class="input" type="password" name="password2" required minlength="8" autocomplete="new-password"></div>
+    </div>
+    <button class="btn primary lg block" type="submit" th:text="#{signup.submit}"></button>
+  </form>
+  <div class="auth-alt"><a th:href="@{/login}" th:text="#{signup.toLogin}"></a></div>
+</div>
+</body>
+</html>

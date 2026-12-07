@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'attendance')}">
+<head><title th:text="#{nav.attendance} + ' | Connect'">Attendance</title></head>
+<body>
+<main>
+  <div class="page-head">
+    <div><h1 th:text="#{att.title}"></h1><p th:text="#{att.desc}"></p></div>
+    <div class="actions">
+      <div class="month-nav">
+        <a class="btn sm" th:href="@{/attendance(ym=${prev})}"><svg th:replace="~{fragments/icons :: left}"></svg></a>
+        <span class="cur" th:text="${#temporals.format(month.atDay(1), #messages.msg('fmt.month'))}"></span>
+        <a class="btn sm" th:href="@{/attendance(ym=${next})}"><svg th:replace="~{fragments/icons :: right}"></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="grid g-4" style="margin-bottom:20px">
+    <div class="card stat" style="grid-column: span 2">
+      <div class="ico green"><svg th:replace="~{fragments/icons :: clock}"></svg></div>
+      <div style="flex:1">
+        <div class="label" th:text="#{att.today}"></div>
+        <div class="value" style="font-size:18px" th:if="${myAtt == null}" th:text="#{att.state.none}"></div>
+        <div class="value num" style="font-size:18px" th:if="${myAtt != null}"
+             th:text="${#temporals.format(myAtt.clockIn, 'HH:mm')} + ' – ' + (${myAtt.clockOut} != null ? ${#temporals.format(myAtt.clockOut, 'HH:mm')} : '')"></div>
+      </div>
+      <form th:if="${myAtt == null}" th:action="@{/attendance/in}" method="post" style="display:flex;gap:8px">
+        <select class="input" name="workType" style="width:auto">
+          <option th:each="t : ${workTypes}" th:value="${t}" th:text="#{work.__${t}__}"></option>
+        </select>
+        <input class="input" name="note" style="width:160px" th:placeholder="#{att.note}">
+        <button class="btn ok" type="submit" th:text="#{att.clockIn}"></button>
+      </form>
+      <form th:if="${myAtt != null and myAtt.clockOut == null}" th:action="@{/attendance/out}" method="post">
+        <button class="btn navy" type="submit" th:text="#{att.clockOut}"></button>
+      </form>
+    </div>
+    <div class="card stat"><div class="ico blue"><svg th:replace="~{fragments/icons :: calendar}"></svg></div>
+      <div><div class="label" th:text="#{att.days}"></div><div class="value"><span th:text="${days}"></span><small th:text="#{unit.day}"></small></div></div></div>
+    <div class="card stat"><div class="ico purple"><svg th:replace="~{fragments/icons :: trend}"></svg></div>
+      <div><div class="label" th:text="#{att.total}"></div><div class="value"><span th:text="${totalHours}"></span></div>
+        <div class="muted" style="font-size:11.5px" th:text="#{att.avg} + ' ' + ${avgHours}"></div></div></div>
+  </section>
+
+  <div class="card">
+    <div class="card-head"><h2 th:text="#{att.monthTable}"></h2></div>
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead><tr><th th:text="#{att.date}"></th><th th:text="#{att.in}"></th><th th:text="#{att.out}"></th>
+          <th class="r" th:text="#{att.worked}"></th><th th:text="#{att.type}"></th><th th:text="#{att.note}"></th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${rows}" th:classappend="${a.workDate.dayOfWeek.value >= 6} ? 'weekend'">
+            <td class="num" th:text="${#temporals.format(a.workDate, 'MM/dd (E)')}"></td>
+            <td class="num" th:text="${a.clockIn != null} ? ${#temporals.format(a.clockIn, 'HH:mm')} : '-'"></td>
+            <td class="num" th:text="${a.clockOut != null} ? ${#temporals.format(a.clockOut, 'HH:mm')} : '-'"></td>
+            <td class="num r"><b th:text="${a.workedText()}"></b></td>
+            <td><span class="chip" th:text="#{work.__${a.workType}__}"></span></td>
+            <td class="sub" th:text="${a.note}"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(rows)}"><td colspan="6"><div class="empty" th:text="#{att.empty}"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>
