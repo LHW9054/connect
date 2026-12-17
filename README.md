@@ -1,4 +1,12 @@
+<img src="docs/banner.png" width="100%" alt="Connect">
+
 # Connect
+
+<img src="https://img.shields.io/badge/Java-E76F00?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
+<img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot">
+<img src="https://img.shields.io/badge/Spring%20Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="Spring Security">
+<img src="https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white" alt="Thymeleaf">
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
 
 [日本語](#日本語) | [한국어](#한국어)
 
@@ -13,20 +21,20 @@
 | **人数** | 個人プロジェクト |
 | **技術** | Java 17, Spring Boot 4, Spring Security, Thymeleaf, MySQL |
 
-### 担当したこと
+### 🙋 担当したこと
 
 - 訪問スケジュール（月間カレンダー、同行エンジニアの表示）
 - 出退勤の打刻と月間勤怠表、チームの出勤状況
 - 学習記録とランキング、掲示板
 - 会員登録の承認と権限の管理
 
-### ポイント
+### 💡 ポイント
 
 - 登録後、管理者が承認するまでログインできません
 - Spring Security で管理者画面を保護し、投稿の削除は本人か管理者に限定しています
 - パスワードは BCrypt で保存します
 
-### 画面
+### 🖼️ 画面
 
 | ダッシュボード | 訪問スケジュール |
 |---|---|
@@ -37,7 +45,7 @@
 | ![勤怠](docs/attendance.png) | ![会員承認](docs/members.png) |
 
 
-### 動かし方
+### 🚀 動かし方
 
 ```bash
 cd src/main/resources && cp application-local.properties.example application-local.properties && cd -
@@ -59,20 +67,20 @@ http://localhost:8200 設定ファイルに MySQL のパスワードと最初の
 | **인원** | 개인 프로젝트 |
 | **기술** | Java 17, Spring Boot 4, Spring Security, Thymeleaf, MySQL |
 
-### 담당한 부분
+### 🙋 담당한 부분
 
 - 방문 일정 (월 달력, 동행 엔지니어 표시)
 - 출퇴근 기록과 월간 근무표, 팀 출근 현황
 - 학습 기록과 순위, 게시판
 - 회원가입 승인과 권한 관리
 
-### 포인트
+### 💡 포인트
 
 - 가입 후 관리자가 승인해야 로그인할 수 있습니다
 - Spring Security로 관리자 화면을 보호하고, 글 삭제는 본인과 관리자만 할 수 있습니다
 - 비밀번호는 BCrypt로 저장합니다
 
-### 화면
+### 🖼️ 화면
 
 | 대시보드 | 방문 일정 |
 |---|---|
@@ -83,7 +91,7 @@ http://localhost:8200 設定ファイルに MySQL のパスワードと最初の
 | ![근태](docs/attendance.png) | ![회원 승인](docs/members.png) |
 
 
-### 실행 방법
+### 🚀 실행 방법
 
 ```bash
 cd src/main/resources && cp application-local.properties.example application-local.properties && cd -
