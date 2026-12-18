@@ -48,7 +48,7 @@ cd src/main/resources && cp application-local.properties.example application-loc
 ./mvnw spring-boot:run
 ```
 
-http://localhost:8200 設定ファイルに MySQL のパスワードと最初の管理者アカウントを入力してから起動します。DB `connect` は自動で作成されます。
+起動する前に、設定ファイルへ MySQL のパスワードと最初の管理者アカウントを入力します。起動後に http://localhost:8200 を開いてください。DB `connect` は自動で作成されます。
 
 ---
 
@@ -94,4 +94,4 @@ cd src/main/resources && cp application-local.properties.example application-loc
 ./mvnw spring-boot:run
 ```
 
-http://localhost:8200 설정 파일에 MySQL 비밀번호와 첫 관리자 계정을 넣고 실행합니다. DB `connect`는 자동으로 만들어집니다.
+실행하기 전에 설정 파일에 MySQL 비밀번호와 첫 관리자 계정을 넣습니다. 실행한 뒤 http://localhost:8200 을 엽니다. DB `connect`는 자동으로 만들어집니다.
